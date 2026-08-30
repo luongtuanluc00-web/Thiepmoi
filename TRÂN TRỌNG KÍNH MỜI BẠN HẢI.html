@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời Cưới - Tuấn Lực & Vân Nguyễn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #faf8f5;
+            --card-bg: #fffdfb;
+            --text-main: #33312e;
+            --text-muted: #66625d;
+            --gold-solid: #c5a059;
+            --border-gold: rgba(197, 160, 89, 0.4);
+            --gold-gradient: linear-gradient(135deg, #b38728 0%, #fcf6ba 30%, #c5a059 50%, #fbf5b7 75%, #aa771c 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 12px;
+            background-image: radial-gradient(#e2ded4 0.75px, transparent 0.75px);
+            background-size: 16px 16px;
+        }
+
+        .card-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 480px;
+            padding: 20px 12px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            text-align: center;
+            border: 1px solid rgba(230, 225, 215, 0.8);
+            overflow: hidden;
+            background-image: radial-gradient(rgba(197, 160, 89, 0.05) 1px, transparent 0),
+                              radial-gradient(rgba(197, 160, 89, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        .inner-border {
+            border: 1.5px solid var(--gold-solid);
+            padding: 24px 14px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.92);
+            z-index: 2;
+        }
+
+        .inner-border::before {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            border: 1px solid var(--border-gold);
+            pointer-events: none;
+        }
+
+        .floral-watermark {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floral-top-left { top: -25px; left: -25px; }
+        .floral-top-right { top: -25px; right: -25px; transform: scaleX(-1); }
+        .floral-bottom-left { bottom: -25px; left: -25px; transform: scaleY(-1); }
+        .floral-bottom-right { bottom: -25px; right: -25px; transform: rotate(180deg); }
+
+        .olive-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .olive-branch {
+            width: 50px;
+            height: auto;
+            filter: drop-shadow(0px 2px 4px rgba(197, 160, 89, 0.3));
+        }
+
+        .sub-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+            color: var(--gold-solid);
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+            font-weight: normal;
+            text-transform: none;
+        }
+
+        .guest-invite {
+            margin-bottom: 16px;
+            width: 100%;
+        }
+
+        .guest-label {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-size: clamp(0.75rem, 2.8vw, 0.85rem);
+        }
+
+        .guest-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.3rem, 4.2vw, 1.8rem);
+            font-weight: 600;
+            background: linear-gradient(110deg, #b38728 0%, #fcf6ba 25%, #ffffff 50%, #fcf6ba 75%, #aa771c 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-bottom: 1px dotted var(--gold-solid);
+            display: inline-block;
+            padding: 0 12px 2px 12px;
+            max-width: 100%;
+            white-space: normal;
+            word-wrap: break-word;
+            animation: goldShimmer 3s linear infinite, sparkleGlow 2s ease-in-out infinite alternate;
+        }
+
+        .names-wrap {
+            margin: 14px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .name {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.4rem, 8.5vw, 3.5rem);
+            font-weight: 500;
+            line-height: 1.25;
+            background: var(--gold-gradient);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShimmer 3.5s linear infinite, goldGlow 2.5s ease-in-out infinite alternate;
+        }
+
+        .ampersand {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 6.5vw, 2.6rem);
+            color: var(--gold-solid);
+            margin: -2px 0;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 4px rgba(197, 160, 89, 0.4));
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold-gradient);
+            margin: 16px auto;
+        }
+
+        .event-intro {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.4rem, 5.5vw, 1.8rem);
+            color: var(--gold-solid);
+            margin-bottom: 16px;
+        }
+
+        .event-section {
+            margin-bottom: 20px;
+        }
+
+        .event-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(0.85rem, 3.2vw, 0.95rem);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .event-time {
+            font-weight: 500;
+            font-size: clamp(0.8rem, 3vw, 0.9rem);
+            color: var(--gold-solid);
+            margin-bottom: 4px;
+        }
+
+        .event-address {
+            font-size: clamp(0.75rem, 2.8vw, 0.85rem);
+            color: var(--text-muted);
+            line-height: 1.4;
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px 16px;
+            font-size: clamp(0.7rem, 2.5vw, 0.78rem);
+            color: #fff;
+            background: var(--gold-solid);
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(197, 160, 89, 0.3);
+            transition: all 0.25s ease;
+        }
+
+        .map-btn:hover {
+            background: #b38728;
+            box-shadow: 0 4px 10px rgba(179, 135, 40, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .map-icon {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        .calendar-section {
+            margin: 20px 0;
+            padding: 16px 8px;
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            background: rgba(255, 253, 251, 0.7);
+        }
+
+        .calendar-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px 2px;
+            align-items: center;
+            font-size: 0.78rem;
+        }
+
+        .day-label {
+            font-weight: 600;
+            color: var(--gold-solid);
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            font-size: 0.72rem;
+        }
+
+        .date-cell {
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .date-cell.wedding-day {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .date-cell.wedding-day::before {
+            content: '';
+            position: absolute;
+            width: 26px;
+            height: 24px;
+            background: var(--gold-solid);
+            clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+            transform: scale(1.1);
+            z-index: 1;
+            box-shadow: 0 2px 5px rgba(197, 160, 89, 0.4);
+        }
+
+        .date-cell.wedding-day span {
+            position: relative;
+            z-index: 2;
+            top: -1px;
+        }
+
+        .gift-section {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border-gold);
+        }
+
+        .gift-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .envelopes-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .envelope-card {
+            width: 120px;
+            height: 160px;
+            background: #f7f3ec;
+            border: 1.5px solid var(--gold-solid);
+            border-radius: 8px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .envelope-card:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.25);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-top: 45px solid #e2d8c5;
+            z-index: 2;
+        }
+
+        .envelope-pattern {
+            position: absolute;
+            top: 45px;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            background-image: radial-gradient(var(--gold-solid) 0.8px, transparent 0.8px);
+            background-size: 8px 8px;
+            pointer-events: none;
+        }
+
+        .envelope-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-main);
+            z-index: 3;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 3px 8px;
+            border-radius: 12px;
+            border: 1px solid var(--border-gold);
+        }
+
+        .gift-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            border: 1.5px solid var(--gold-solid);
+            border-radius: 12px;
+            padding: 24px 20px;
+            max-width: 320px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--gold-solid);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .qr-image {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+            padding: 6px;
+            background: #fff;
+            margin-bottom: 10px;
+        }
+
+        .bank-info {
+            font-size: 0.8rem;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 5px 2px #ffe699, 0 0 8px 3px #c5a059;
+            animation: sparkleAnim 3s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .sparkle-1 { top: 10%; left: 8%; animation-delay: 0s; }
+        .sparkle-2 { top: 25%; right: 8%; animation-delay: 1s; }
+        .sparkle-3 { top: 68%; left: 6%; animation-delay: 1.8s; }
+        .sparkle-4 { bottom: 10%; right: 8%; animation-delay: 0.5s; }
+
+        @keyframes goldShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes goldGlow {
+            0% {
+                filter: drop-shadow(0 0 2px rgba(197, 160, 89, 0.3));
+            }
+            100% {
+                filter: drop-shadow(0 0 10px rgba(252, 246, 186, 0.8)) drop-shadow(0 0 15px rgba(197, 160, 89, 0.4));
+            }
+        }
+
+        @keyframes sparkleGlow {
+            0% {
+                filter: drop-shadow(0 0 2px rgba(197, 160, 89, 0.4));
+            }
+            100% {
+                filter: drop-shadow(0 0 8px rgba(255, 230, 153, 0.9));
+            }
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <svg class="floral-watermark floral-top-left" viewBox="0 0 100 100" fill="none" stroke="#c5a059" stroke-width="0.8">
+            <path d="M10,10 Q30,60 80,80 M10,10 Q60,30 80,80 M30,20 C40,5 50,5 55,25 C40,25 35,35 30,20 Z M20,30 C5,40 5,50 25,55 C25,40 35,35 20,30 Z M50,50 Q70,20 90,40 M50,50 Q20,70 40,90" />
+            <circle cx="55" cy="55" r="8" fill="#c5a059" opacity="0.2"/>
+        </svg>
+
+        <svg class="floral-watermark floral-top-right" viewBox="0 0 100 100" fill="none" stroke="#c5a059" stroke-width="0.8">
+            <path d="M10,10 Q30,60 80,80 M10,10 Q60,30 80,80 M30,20 C40,5 50,5 55,25 C40,25 35,35 30,20 Z M20,30 C5,40 5,50 25,55 C25,40 35,35 20,30 Z M50,50 Q70,20 90,40 M50,50 Q20,70 40,90" />
+            <circle cx="55" cy="55" r="8" fill="#c5a059" opacity="0.2"/>
+        </svg>
+
+        <svg class="floral-watermark floral-bottom-left" viewBox="0 0 100 100" fill="none" stroke="#c5a059" stroke-width="0.8">
+            <path d="M10,10 Q30,60 80,80 M10,10 Q60,30 80,80 M30,20 C40,5 50,5 55,25 C40,25 35,35 30,20 Z M20,30 C5,40 5,50 25,55 C25,40 35,35 20,30 Z M50,50 Q70,20 90,40 M50,50 Q20,70 40,90" />
+            <circle cx="55" cy="55" r="8" fill="#c5a059" opacity="0.2"/>
+        </svg>
+
+        <svg class="floral-watermark floral-bottom-right" viewBox="0 0 100 100" fill="none" stroke="#c5a059" stroke-width="0.8">
+            <path d="M10,10 Q30,60 80,80 M10,10 Q60,30 80,80 M30,20 C40,5 50,5 55,25 C40,25 35,35 30,20 Z M20,30 C5,40 5,50 25,55 C25,40 35,35 20,30 Z M50,50 Q70,20 90,40 M50,50 Q20,70 40,90" />
+            <circle cx="55" cy="55" r="8" fill="#c5a059" opacity="0.2"/>
+        </svg>
+
+        <div class="sparkle sparkle-1"></div>
+        <div class="sparkle sparkle-2"></div>
+        <div class="sparkle sparkle-3"></div>
+        <div class="sparkle sparkle-4"></div>
+
+        <div class="inner-border">
+            
+            <div class="olive-wrapper">
+                <svg class="olive-branch" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 90C50 90 48 50 20 25" stroke="url(#gold-grad)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M50 90C50 90 52 50 80 25" stroke="url(#gold-grad)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M30 34C23 30 20 20 20 20C20 20 30 22 34 30C35 32 30 34 30 34Z" fill="url(#gold-grad)"/>
+                    <path d="M42 50C34 48 30 38 30 38C30 38 40 38 45 46C46 48 42 50 42 50Z" fill="url(#gold-grad)"/>
+                    <path d="M70 34C77 30 80 20 80 20C80 20 70 22 66 30C65 32 70 34 70 34Z" fill="url(#gold-grad)"/>
+                    <path d="M58 50C66 48 70 38 70 38C70 38 60 38 55 46C54 48 58 50 58 50Z" fill="url(#gold-grad)"/>
+                    <circle cx="34" cy="24" r="3.5" fill="#fffdfb" stroke="#c5a059" stroke-width="1"/>
+                    <circle cx="66" cy="24" r="3.5" fill="#fffdfb" stroke="#c5a059" stroke-width="1"/>
+                    <defs>
+                        <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#bf953f" />
+                            <stop offset="50%" stop-color="#fcf6ba" />
+                            <stop offset="100%" stop-color="#aa771c" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <div class="sub-title">Save the Date</div>
+
+            <div class="guest-invite">
+                <div class="guest-label">Trân trọng kính mời:</div>
+                <div class="guest-name" id="guestNameContainer">Quý Khách</div>
+            </div>
+
+            <div class="names-wrap">
+                <div class="name">Lương Tuấn Lực</div>
+                <span class="ampersand">&amp;</span>
+                <div class="name">Nguyễn Thị Vân</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="event-intro">Lễ Cưới Được Tổ Chức Tại</div>
+
+            <div class="event-section">
+                <div class="event-title">Tiệc Nhà Gái</div>
+                <div class="event-time">18:00 — Ngày 12 tháng 10 năm 2026</div>
+                <div class="event-address">Thôn Chàng Sơn 2, xã Tây Phương, TP. Hà Nội</div>
+                <a href="https://maps.app.goo.gl/6qNykJNFnak7Hf9T9" target="_blank" rel="noopener" class="map-btn">
+                    <svg class="map-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    Xem bản đồ
+                </a>
+            </div>
+
+            <div class="event-section">
+                <div class="event-title">Lễ Thành Hôn (Nhà Trai)</div>
+                <div class="event-time">08:30 — Ngày 13 tháng 10 năm 2026</div>
+                <div class="event-address">Thôn Khụ 1, xã Giao An, tỉnh Thanh Hoá</div>
+                <a href="https://maps.app.goo.gl/GLMpYppQ515s3tVj7" target="_blank" rel="noopener" class="map-btn">
+                    <svg class="map-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    Xem bản đồ
+                </a>
+            </div>
+
+            <div class="calendar-section">
+                <div class="calendar-header">Tháng 10 / 2026</div>
+                <div class="calendar-grid">
+                    <div class="day-label">T2</div>
+                    <div class="day-label">T3</div>
+                    <div class="day-label">T4</div>
+                    <div class="day-label">T5</div>
+                    <div class="day-label">T6</div>
+                    <div class="day-label">T7</div>
+                    <div class="day-label">CN</div>
+
+                    <div class="date-cell"></div>
+                    <div class="date-cell"></div>
+                    <div class="date-cell"></div>
+                    
+                    <div class="date-cell"><span>1</span></div>
+                    <div class="date-cell"><span>2</span></div>
+                    <div class="date-cell"><span>3</span></div>
+                    <div class="date-cell"><span>4</span></div>
+                    
+                    <div class="date-cell"><span>5</span></div>
+                    <div class="date-cell"><span>6</span></div>
+                    <div class="date-cell"><span>7</span></div>
+                    <div class="date-cell"><span>8</span></div>
+                    <div class="date-cell"><span>9</span></div>
+                    <div class="date-cell"><span>10</span></div>
+                    <div class="date-cell"><span>11</span></div>
+
+                    <div class="date-cell wedding-day"><span>12</span></div>
+                    <div class="date-cell wedding-day"><span>13</span></div>
+                    <div class="date-cell"><span>14</span></div>
+                    <div class="date-cell"><span>15</span></div>
+                    <div class="date-cell"><span>16</span></div>
+                    <div class="date-cell"><span>17</span></div>
+                    <div class="date-cell"><span>18</span></div>
+
+                    <div class="date-cell"><span>19</span></div>
+                    <div class="date-cell"><span>20</span></div>
+                    <div class="date-cell"><span>21</span></div>
+                    <div class="date-cell"><span>22</span></div>
+                    <div class="date-cell"><span>23</span></div>
+                    <div class="date-cell"><span>24</span></div>
+                    <div class="date-cell"><span>25</span></div>
+
+                    <div class="date-cell"><span>26</span></div>
+                    <div class="date-cell"><span>27</span></div>
+                    <div class="date-cell"><span>28</span></div>
+                    <div class="date-cell"><span>29</span></div>
+                    <div class="date-cell"><span>30</span></div>
+                    <div class="date-cell"><span>31</span></div>
+                    <div class="date-cell"></div>
+                </div>
+            </div>
+
+            <div class="gift-section">
+                <div class="gift-title">Hộp Quà Mừng</div>
+                <div class="envelopes-wrapper">
+                    <div class="envelope-card" onclick="openModal('groom')">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-pattern"></div>
+                        <div class="envelope-label">Chú Rể</div>
+                    </div>
+                    <div class="envelope-card" onclick="openModal('bride')">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-pattern"></div>
+                        <div class="envelope-label">Cô Dâu</div>
+                    </div>
+                </div>
+                <div class="gift-hint">Nhấn vào phong bao để gửi quà mừng</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="qrModal" onclick="closeModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModalDirect()">&times;</span>
+            <div class="modal-title" id="modalTitle">Mừng Cưới Chú Rể</div>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiTuanLuc" alt="QR Code Mừng Cưới" class="qr-image" id="qrImg">
+            <div class="bank-info" id="bankInfo">
+                <strong>NGÂN HÀNG MB BANK</strong><br>
+                STK: <strong>123456789</strong><br>
+                Chủ TK: LƯƠNG TUẤN LỰC
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TỰ ĐỘNG LẤY TÊN KHÁCH MỜI TỪ URL (?to=TenKhachMoi)
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestName = urlParams.get('to');
+            if (guestName) {
+                document.getElementById('guestNameContainer').textContent = guestName;
+            }
+        });
+
+        // POPUP MODAL QR CODE
+        const qrData = {
+            groom: {
+                title: "Mừng Cưới Chú Rể (Tuấn Lực)",
+                qr: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiTuanLuc",
+                bank: "<strong>MB BANK</strong><br>STK: <strong>123456789</strong><br>Chủ TK: LƯƠNG TUẤN LỰC"
+            },
+            bride: {
+                title: "Mừng Cưới Cô Dâu (Vân Nguyễn)",
+                qr: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiVanNguyen",
+                bank: "<strong>VIETCOMBANK</strong><br>STK: <strong>987654321</strong><br>Chủ TK: NGUYỄN THỊ VÂN"
+            }
+        };
+
+        function openModal(type) {
+            document.getElementById('modalTitle').innerText = qrData[type].title;
+            document.getElementById('qrImg').src = qrData[type].qr;
+            document.getElementById('bankInfo').innerHTML = qrData[type].bank;
+            document.getElementById('qrModal').classList.add('active');
+        }
+
+        function closeModalDirect() {
+            document.getElementById('qrModal').classList.remove('active');
+        }
+
+        function closeModal(e) {
+            if (e.target.id === 'qrModal') {
+                closeModalDirect();
+            }
+        }
+    </script>
+</body>
+</html>
